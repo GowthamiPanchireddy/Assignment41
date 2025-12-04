@@ -1,0 +1,40 @@
+String insertSQL = "INSERT INTO students (id, name, grade) VALUES (?, ?, ?)";
+try (PreparedStatement ps = conn.prepareStatement(insertSQL)) {
+    ps.setInt(1, 2);
+    ps.setString(2, "Bob");
+    ps.setString(3, "B");
+    int rows = ps.executeUpdate();
+    System.out.println(rows + " row(s) inserted using PreparedStatement.");
+} catch (SQLException e) {
+    e.printStackTrace();
+}
+
+
+UPDATE:
+
+String updateSQL = "UPDATE students SET grade=? WHERE id=?";
+PreparedStatement ps = conn.prepareStatement(updateSQL);
+ps.setString(1, "A+");
+ps.setInt(2, 2);
+ps.executeUpdate();
+
+
+DELETE:
+
+String deleteSQL = "DELETE FROM students WHERE id=?";
+PreparedStatement ps = conn.prepareStatement(deleteSQL);
+ps.setInt(1, 2);
+ps.executeUpdate();
+
+
+SELECT:
+
+String selectSQL = "SELECT * FROM students WHERE id=?";
+PreparedStatement ps = conn.prepareStatement(selectSQL);
+ps.setInt(1, 1);
+ResultSet rs = ps.executeQuery();
+while(rs.next()) {
+    System.out.println(rs.getInt("id")+" "+rs.getString("name")+" "+rs.getString("grade"));
+}
+
+
